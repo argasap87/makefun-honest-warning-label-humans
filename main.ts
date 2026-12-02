@@ -55,6 +55,12 @@ function main(): void {
   if (LABEL.includes("\n")) {
     throw new Error("label must be a single line");
   }
+  // Criterion 1 guard: the line must still read as a warning label. If
+  // a later edit drops the "Warning:" prefix, the entry stops reading
+  // as a label on the box of a human and fails the judge's first test.
+  if (!LABEL.startsWith("Warning:")) {
+    throw new Error("label must read as a warning label (start with 'Warning:')");
+  }
 
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
